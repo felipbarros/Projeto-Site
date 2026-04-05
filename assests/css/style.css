@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    background-color: black;
+    box-shadow: 0px 3px 10px aquamarine;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 6rem;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+}
+
+.navlist {
+    display: flex;
+    align-items: center;
+}
+
+.navlist ul {
+    display: flex;
+    list-style: none;
+    list-style: none;
+}
+
+.navitem {
+    margin: 0 15px;
+
+}
+
+.navlink {
+    text-decoration: none;
+    font-size: 1.15rem;
+    color: white;
+    font-weight: 400;
+}
+
+.jogarbutton button {
+    border: none;
+    padding: 10px 15px;
+    background-color: aquamarine;
+    border-radius: 5px;
+}
+
+.jogarbutton button a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    font-size
+}
+
+.mobilemenuicon {
+    display: none;
+}
+
+.mobilemenu {
+    display: none;
+}
+
+@media screen and (max-width: 730px) {
+    .navbar {
+        padding: 1.5rem 4rem;
+    }
+    .navitem {
+        display: none;
+    }
+
+    .jogarbutton {
+        display: none;
+    }
+    .mobilemenuicon {
+        display: block;
+    }    
+    .mobilemenuicon button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+    }
+    .mobilemenu ul {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 1rem;
+    }
+
+    .mobilemenu .navitem {
+        display: block;
+        padding-top: 1.2rem;
+    }
+
+    .mobilemenu .jogarbutton {
+        display:block;
+        padding: 1rem 2rem;
+    }
+
+    .mobilemenu .jogarbutton button {
+        width: 100%;
+    }
+
+    .open {
+        display: block;
+    }
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.main-header {
+    background-color: rgba(11, 14, 20, 0.95);
+    padding: 20px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #2a2d35;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: aquamarine; }
+
+.logo img {
+    height: 40px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff8c00;
+}
+
+.btn-jogar {
+    background: #ff8c00;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #000 !important;
+}
+
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #000;
+    background-size: cover;
+    margin-top: 60px;
+}
+
+.hero h1 {
+    color: aquamarine;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.content-section {
+    
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.bg-alt {
+    background-color: #161b22;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: aquamarine;
+}
+
+.play-section {
+    padding: 60px 10%;
+    text-align: center;
+    background: #000;
+}
+
+.btn-main {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: aquamarine;
+    border: none;
+    cursor: pointer;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+}

@@ -1,90 +1,126 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meteor Rush</title>
-    <link rel="stylesheet" href="assests/css/style.css">
-    <link rel="icon" href="/imgs/logo.png"
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meteor Rush</title>
+
+<link rel="stylesheet" href="assests/css/style.css">
+<link rel="icon" href="imgs/logo.png">
+
 </head>
+
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="icon">
-                <img src="/imgs/logo.png" alt="Meteor Rush">
-            </div>
-            <div class="navlist">
-                <ul>
-                    <li class="navitem"><a href="#" class="navlink">Home</a></li>
-                    <li class="navitem"><a href="#" class="navlink">Sobre o jogo</a></li>
-                    <li class="navitem"><a href="#" class="navlink">Quem desenvolveu?</a></li>
-                </ul>
-            </div>
 
-            <div class="jogarbutton">
-                <button><a href="#">Jogar Agora!</a></button>
-            </div>
+<header>
+    <nav class="navbar">
+        <img src="imgs/logo.png" alt="Logo do jogo Meteor Rush">
 
-            <div class="mobilemenuicon">
-                <button onclick="menuShow()"><img class="icone" src="/imgs/barras.png"></button>
-            </div>
-        </nav>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#autor">Autor</a></li>
+        </ul>
 
-        <div class="mobilemenu">
-            <ul>
-                <li class="navitem"><a href="#" class="navlink">Home</a></li>
-                <li class="navitem"><a href="#" class="navlink">Sobre o jogo</a></li>
-                <li class="navitem"><a href="#" class="navlink">Quem Desenvolveu?</a></li>
-            </ul>
+        <button onclick="toggleTema()" id="temaBtn">🌙 Modo Escuro</button>
+    </nav>
+</header>
 
-            <div class="jogarbutton">
-                <button><a href="#">Jogar Agora!</a></button>
-            </div>
+<section id="home" class="hero">
+    <h1>Desvie, Colete Moedas, Sobreviva.</h1>
+    <p>O jogo espacial mais intenso!</p>
+    <a href="#jogo" class="btn">Jogar Agora</a>
+</section>
+
+<section id="sobre" class="section">
+    <h2>Sobre o Jogo</h2>
+
+    <div class="card">
+        <h3>História</h3>
+        <p>No coração de uma tempestade cósmica infinita, onde meteoros caem como chuva e o espaço se torna um campo de destruição, apenas uma nave ousa avançar: Veltrix. Rápida, precisa e implacável, ela segue sem destino e sem fuga — apenas sobrevivência. Cada segundo é uma batalha, cada desvio uma decisão entre continuar ou desaparecer no vazio. Fragmentos de energia brilham entre o caos como últimas chances, enquanto a tempestade se intensifica sem parar. E no silêncio do universo, resta apenas um desafio: até onde a Veltrix consegue sobreviver? 🚀</p>
+    </div>
+
+    <div class="card">
+        <h3>Objetivo:</h3>
+        <p>O jogador pilota uma nave em uma região perigosa do espaço repleta de meteoros. Sem rota de fuga, o objetivo é sobreviver o máximo possível enquanto coleta recursos e evita a destruição.
+</p>
+    </div>
+</section>
+
+<section id="galeria" class="section">
+    <h2>Imagens do Jogo</h2>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-item"><img src="imgs/imagem1.png" alt="Game 1"></div>
+            <div class="carousel-item"><img src="imgs/imagem2.png" alt="Game 2"></div>
+            <div class="carousel-item"><img src="imgs/imagem3.png" alt="Game 3"></div>
+            <div class="carousel-item"><img src="imgs/imagem4.png" alt="Game 4"></div>
         </div>
-    </header>
+    </div>
+</section>
 
+<section id="jogo" class="section">
+    <h2>🎮 Jogar</h2>
 
-    <section id="home" class="hero">
-        <h1>Desvie, Atire, Sobreviva.</h1>
-        <p>Prepare-se para a aventura espacial mais intensa do ano.</p>
-    </section>
+    <div id="conteudoSensivel" class="blur">
+       <iframe 
+        src="MeteorRush/index.html"
+        width="800" 
+        height="600" 
+        style="border: none;">
+    </iframe>
+    </div>
+</section>
 
-    <section id="sobre-jogo" class="content-section">
-        <h2>Sobre o Jogo</h2>
-        <p>Meteor Rush é um jogo de ação e sobrevivência no espaço onde seus reflexos são colocados à prova a todo momento.</p>
+<section class="section section-feedback" id="interacao">
+    <h2>Dê seu feedback</h2>
 
-<p>Você controla uma nave espacial que precisa desviar de uma chuva constante de meteoros perigosos. Cada colisão reduz sua vida, então é preciso habilidade e atenção para continuar no jogo.
+    <input type="text" id="nome" placeholder="Digite seu nome" autocomplete="name">
+    <button type="button" onclick="saudar()">Enviar</button>
 
-<p>Durante a jornada, você pode coletar:</p>
+    <p id="msg"></p>
 
-<p>💰 Moedas: aumentam sua pontuação</p>
-<p>❤️ Corações: recuperam vidas perdidas</p>
+    <div id="feedbackOverlay" class="feedback-overlay" aria-hidden="true">
+        <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+            <h3 id="feedbackTitle">Avalie sua experiência</h3>
+            <p class="feedback-hint">De 1 a 5 estrelas, qual sua nota?</p>
+            <div class="feedback-stars" id="feedbackStars" role="group" aria-label="Nota de 1 a 5 estrelas">
+                <button type="button" class="feedback-star" data-rating="1" aria-label="1 estrela">★</button>
+                <button type="button" class="feedback-star" data-rating="2" aria-label="2 estrelas">★</button>
+                <button type="button" class="feedback-star" data-rating="3" aria-label="3 estrelas">★</button>
+                <button type="button" class="feedback-star" data-rating="4" aria-label="4 estrelas">★</button>
+                <button type="button" class="feedback-star" data-rating="5" aria-label="5 estrelas">★</button>
+            </div>
+            <p id="feedbackResult" class="feedback-result"></p>
 
-Além disso, quanto mais tempo você sobrevive, mais pontos você ganha!
+            <div id="feedbackSugestoesWrap" class="feedback-sugestoes-wrap" hidden>
+                <label for="feedbackSugestoes">Sugestões <span class="feedback-opcional">(opcional)</span></label>
+                <textarea id="feedbackSugestoes" rows="3" maxlength="800" placeholder="Ideias, críticas ou elogios…"></textarea>
+            </div>
 
-O objetivo é simples, mas desafiador:
-sobreviver o máximo possível e alcançar a maior pontuação.
+            <div id="feedbackEmailWrap" class="feedback-email-wrap" hidden>
+                <label for="feedbackEmail">E-mail para novidades</label>
+                <input type="email" id="feedbackEmail" autocomplete="email" placeholder="seu@email.com">
+                <p class="feedback-email-hint">Informe seu e-mail para receber avisos sobre novas atualizações.</p>
+                <p id="feedbackEmailErro" class="feedback-email-erro" hidden></p>
+            </div>
 
-Prepare-se para uma experiência rápida, intensa e viciante!</p>
-    </section>
-
-    <section id="autor" class="content-section bg-alt">
-        <h2>Quem desenvolveu?</h2>
-        <p>O Jogo Meteor Rush foi desenvolvido por mim, Felipe Barros, 18 anos, estudante de Engenharia de Software, no Integrado.</p>
-    </section>
-
-    <section id="jogar" class="play-section">
-        <h2>Pronto para o desafio?</h2>
-        <div class="game-container">
-            <button class="btn-main">Iniciar Missão</button>
+            <button type="button" class="feedback-concluir btn-secondary" id="feedbackConcluir" disabled>Concluir!</button>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        <p>&copy; 2026 Meteor Rush - Todos os direitos reservados.</p>
-    </footer>
+<section id="autor" class="section">
+    <h2>Sobre o Desenvolvedor</h2>
+    <p>Meu nome é Felipe, tenho 18 anos e atualmente curso Engenharia de Software no Centro Universitário Integrado. Este jogo, juntamente com o site que o acompanha, representa meu primeiro projeto desenvolvido e entregue, marcando o início da minha trajetória na área de desenvolvimento de software e criação de jogos.</p>
+</section>
 
-    <script src="assests/js/index.js"> </script>
+<footer>
+    <p>© 2026 Meteor Rush</p>
+</footer>
+
+<script src="assests/js/script.js"></script>
 </body>
-   
 </html>
